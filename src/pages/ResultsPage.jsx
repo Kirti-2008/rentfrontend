@@ -4,10 +4,10 @@ import Navbar from '../components/Navbar'
 import FlatCard from '../components/FlatCard'
 
 const SORT_OPTIONS = [
-  { value: 'rent_asc',  label: 'Rent: Low → High' },
+  { value: 'rent_asc', label: 'Rent: Low → High' },
   { value: 'rent_desc', label: 'Rent: High → Low' },
   { value: 'area_desc', label: 'Area: Largest first' },
-  { value: 'rate_asc',  label: 'Price/sqft: Cheapest' },
+  { value: 'rate_asc', label: 'Price/sqft: Cheapest' },
 ]
 
 export default function ResultsPage() {
@@ -33,15 +33,27 @@ export default function ResultsPage() {
 
   const processed = useMemo(() => {
     let list = [...flats]
-    if (filterFurnish !== 'All') list = list.filter(f => f.furnishing === filterFurnish)
+
+    // ✅ STRICT RENT FILTER (MAIN FIX)
+    if (searchParams?.max_rent) {
+      list = list.filter(f => f.rent <= Number(searchParams.max_rent))
+    }
+
+    // Existing furnishing filter
+    if (filterFurnish !== 'All') {
+      list = list.filter(f => f.furnishing === filterFurnish)
+    }
+
+    // Sorting
     switch (sort) {
-      case 'rent_asc':  list.sort((a, b) => a.rent - b.rent); break
+      case 'rent_asc': list.sort((a, b) => a.rent - b.rent); break
       case 'rent_desc': list.sort((a, b) => b.rent - a.rent); break
       case 'area_desc': list.sort((a, b) => b.area - a.area); break
-      case 'rate_asc':  list.sort((a, b) => (a.area_rate ?? 999) - (b.area_rate ?? 999)); break
+      case 'rate_asc': list.sort((a, b) => (a.area_rate ?? 999) - (b.area_rate ?? 999)); break
     }
+
     return list
-  }, [flats, sort, filterFurnish])
+  }, [flats, sort, filterFurnish, searchParams])
 
   const avgRent = Math.round(processed.reduce((s, f) => s + f.rent, 0) / (processed.length || 1))
   const minRent = Math.min(...processed.map(f => f.rent))
@@ -64,7 +76,7 @@ export default function ResultsPage() {
               className="flex items-center gap-2 text-white/40 hover:text-white text-sm font-body transition-colors mb-3"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <path d="M19 12H5M12 5l-7 7 7 7"/>
+                <path d="M19 12H5M12 5l-7 7 7 7" />
               </svg>
               Back to search
             </button>
@@ -98,11 +110,10 @@ export default function ResultsPage() {
               <button
                 key={opt}
                 onClick={() => setFilterFurnish(opt)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-body border transition-all ${
-                  filterFurnish === opt
-                    ? 'bg-brand-500 border-brand-500 text-white'
-                    : 'bg-dark-700 border-white/10 text-white/50 hover:border-brand-500/40 hover:text-white'
-                }`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-body border transition-all ${filterFurnish === opt
+                  ? 'bg-brand-500 border-brand-500 text-white'
+                  : 'bg-dark-700 border-white/10 text-white/50 hover:border-brand-500/40 hover:text-white'
+                  }`}
               >
                 {opt}
               </button>

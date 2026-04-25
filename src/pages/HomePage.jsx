@@ -7,15 +7,14 @@ const CITIES = ['Pune', 'Mumbai', 'Bangalore', 'Hyderabad', 'Chennai', 'Delhi', 
 const FURNISHING_OPTIONS = ['Furnished', 'Semi-Furnished', 'Unfurnished']
 
 const initialForm = {
-  city: 'Pune',
-  beds: 2,
-  max_rent: 22000,
-  locality: 'Hinjewadi',
-  furnishing: 'Semi-Furnished',
-  bathrooms: 2,
-  balconies: 1,
-  area: 1000,
-  top_n: 20,
+  city: '',
+  beds: '',
+  max_rent: '',
+  locality: '',
+  furnishing: '',
+  bathrooms: '',
+  balconies: '',
+  area: '',
 }
 
 export default function HomePage() {
@@ -82,9 +81,7 @@ export default function HomePage() {
             Find your perfect
             <span className="block text-brand-400">flat in India</span>
           </h1>
-          <p className="text-white/40 font-body text-base leading-relaxed max-w-md mx-auto">
-            Tell us your requirements and our ML model will recommend the best matching flats across top Indian cities.
-          </p>
+
         </div>
 
         {/* Form card */}
@@ -99,6 +96,7 @@ export default function HomePage() {
               <div>
                 <label className="label">City</label>
                 <select name="city" value={form.city} onChange={handleChange} className="input-field">
+                  <option value="">Select City</option>
                   {CITIES.map(c => <option key={c}>{c}</option>)}
                 </select>
               </div>
@@ -134,6 +132,7 @@ export default function HomePage() {
               <div>
                 <label className="label">Furnishing</label>
                 <select name="furnishing" value={form.furnishing} onChange={handleChange} className="input-field">
+                  <option value="">Select Furnishing</option>
                   {FURNISHING_OPTIONS.map(f => <option key={f}>{f}</option>)}
                 </select>
               </div>
@@ -161,14 +160,8 @@ export default function HomePage() {
                   required
                 />
               </div>
-              <div>
-                <label className="label">Results to show</label>
-                <select name="top_n" value={form.top_n} onChange={handleChange} className="input-field">
-                  {[5, 10, 15, 20, 30].map(n => (
-                    <option key={n} value={n}>{n} flats</option>
-                  ))}
-                </select>
-              </div>
+
+
             </div>
 
             {/* Error */}
@@ -191,7 +184,7 @@ export default function HomePage() {
               ) : (
                 <>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                   </svg>
                   Predict Flats
                 </>
